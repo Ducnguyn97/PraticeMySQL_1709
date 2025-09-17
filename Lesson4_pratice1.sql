@@ -127,4 +127,23 @@ FROM student
 JOIN mark
 ON mark.StudentID = student.StudentID
 group by student.StudentID, student.StudentName
-having AVG(mark.Mark) >= all (select AVG(mark.Mark) from mark group by mark.StudentID)
+having AVG(mark.Mark) >= all (select AVG(mark.Mark) from mark group by mark.StudentID);
+
+select sub.subid, sub.subname, sub.Credit
+from sub
+order by  sub.Credit Desc
+limit 1;
+
+select sub.SubID, sub.subname, mark.mark
+from sub 
+join mark
+on sub.SubID = mark.SubID
+order by mark.Mark desc
+limit 1; 
+
+select student.StudentID, student.StudentName, AVG(mark.Mark)
+from student
+JOIN mark
+on student.StudentID = mark.StudentID
+group by student.StudentID, student.StudentName
+order by AVG(mark.Mark) desc
